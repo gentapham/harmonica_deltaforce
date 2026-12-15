@@ -42,8 +42,13 @@ Nếu không chấp nhận các điều trên, đừng dùng tool.
 
 Yêu cầu: Windows 10/11. Không cần cài Python.
 
-1. Bấm nút **Code → Download ZIP** ở đầu trang này (hoặc `git clone`), rồi giải nén.
-2. Mở file `AutoThoiKen-DeltaForce.exe`.
+1. Vào trang [**Releases**](https://github.com/gentapham/harmonica_deltaforce/releases/latest), tải file
+   `AutoThoiKen-DeltaForce.zip` của bản mới nhất.
+2. Giải nén ra một thư mục bất kỳ.
+3. Mở file `AutoThoiKen-DeltaForce.exe`.
+
+File zip gồm file `.exe` và thư mục `songs` với các bài có sẵn. File `.exe` do GitHub tự build từ
+mã nguồn trong repo này. Nút **Code → Download ZIP** chỉ tải mã nguồn, không có file `.exe`.
 
 Lưu ý:
 
@@ -247,6 +252,18 @@ pip install pyinstaller pillow
 
 ```powershell
 python build.py
+```
+
+Phát hành phiên bản mới: đẩy code lên `main`, rồi tạo và đẩy một tag dạng `v1.2.3`. GitHub Actions
+(`.github/workflows/release.yml`) sẽ tự build file `.exe`, đóng gói cùng thư mục `songs` và đăng lên
+Releases.
+
+```powershell
+git tag v1.2.3
+```
+
+```powershell
+git push origin v1.2.3
 ```
 
 Phần lõi cũng chạy riêng được bằng dòng lệnh:
